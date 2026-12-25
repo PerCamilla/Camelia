@@ -411,7 +411,7 @@ function notify(ev,msg,pri,once){
   try{fetch(NOTIFY.server,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:NOTIFY.topic,title:(TESTMODE?'[PROVA] ':'')+CFG.nome,message:msg,priority:pri||3,tags:['heart']})}).catch(()=>{});}catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&started&&!sentEv.yes&&!sentEv.no&&(sentEv.leftN=(sentEv.leftN||0)+1)<=3)notify('left'+sentEv.leftN,'Ha lasciato la pagina ('+Math.min(noteIdx,10)+'/10 biglietti)',2,true);});
-const OPEN_AT=new Date(CFG.apri||'2000-01-01T00:00:00');const BLOCCO=false; /* rimettere true per riattivare il conto alla rovescia */
+const OPEN_AT=new Date(CFG.apri||'2000-01-01T00:00:00');const BLOCCO=true;
 const isLocked=()=>BLOCCO&&!TESTMODE&&Date.now()<OPEN_AT.getTime();
 notify('open',CFG.nome+' ha aperto la pagina'+(isLocked()?' (ancora bloccata: mancano '+Math.ceil((OPEN_AT.getTime()-Date.now())/864e5)+' giorni)':''),3,true);
 const tipEl=document.getElementById('tip');
